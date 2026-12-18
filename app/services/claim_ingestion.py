@@ -124,11 +124,12 @@ def ingest_claims():
                         gap.closed_by_claim_key = idempotency_key
                         gaps_closed += 1
 
-    print("Claim ingestion completed")
-    print(f"Claims inserted: {inserted}")
-    print(f"Claims skipped: {skipped}")
-    print(f"Care gaps closed: {gaps_closed}")
-    print(f"Unresolved claims: {unresolved}")
+    return {
+        "claims_inserted": inserted,
+        "claims_skipped": skipped,
+        "care_gaps_closed": gaps_closed,
+        "unresolved_claims": unresolved,
+    }
 
 
 if __name__ == "__main__":

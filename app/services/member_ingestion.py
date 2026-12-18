@@ -180,10 +180,11 @@ def ingest_members():
                             )
                             gaps_created += 1
 
-        print(f"New members: {inserted}")
-        print(f"Updated members: {updated}")
-        print(f"Care gaps created: {gaps_created}")
-
+    return {
+        "new_members": inserted,
+        "updated_members": updated,
+        "care_gaps_created": gaps_created,
+    }
 
 if __name__ == "__main__":
     ingest_members()
