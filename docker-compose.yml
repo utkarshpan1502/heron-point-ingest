@@ -1,0 +1,32 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: heron-postgres
+    environment:
+      POSTGRES_USER: heron
+      POSTGRES_PASSWORD: heron_dev
+      POSTGRES_DB: heron_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U heron -d heron_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: heron-api
+    environment:
+      DATABASE_URL: postgresql+psycopg://heron:heron_dev@db:5432/heron_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
