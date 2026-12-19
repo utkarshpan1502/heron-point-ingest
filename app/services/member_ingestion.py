@@ -121,10 +121,12 @@ def ingest_members():
                         inserted += 1
 
                     else:
-                        golden_member = db.get(
-                            GoldenMember,
-                            source_record.golden_member_id,
-                        )
+                        golden_member = db.scalar(
+                                        select(GoldenMember).where(
+                                            GoldenMember.id == source_record.golden_member_id,
+                                            GoldenMember.tenant_id == tenant.id,
+                                        )
+                                    )
 
                         if golden_member is None:
                             raise ValueError(

@@ -60,6 +60,13 @@ class GoldenMember(Base):
     last_contact_at: Mapped[datetime | None] = mapped_column(
     DateTime(timezone=True)
     )
+    is_merged: Mapped[bool] = mapped_column(
+    Boolean, default=False, nullable=False
+)
+
+    merged_into_member_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("golden_members.id"), nullable=True
+    )
 
 
 class SourceMember(Base):
@@ -151,7 +158,9 @@ class MergeAudit(Base):
     merged_member_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("golden_members.id"), nullable=False
     )
-
+    reversed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     before_snapshot: Mapped[dict] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)

@@ -39,6 +39,7 @@ def search_members_by_care_manager(
         func.lower(GoldenMember.care_manager) == care_manager.strip().lower(),
         GoldenMember.outreach_opt_out.is_(False),
         GoldenMember.deceased_date.is_(None),
+        GoldenMember.is_merged.is_(False)
     ]
 
     total = db.scalar(
@@ -102,6 +103,7 @@ def get_care_manager_worklist(
         func.lower(GoldenMember.care_manager) == care_manager.strip().lower(),
         GoldenMember.outreach_opt_out.is_(False),
         GoldenMember.deceased_date.is_(None),
+        GoldenMember.is_merged.is_(False),
     ]
 
     # Include only members with at least one relevant open gap.
@@ -186,6 +188,7 @@ def get_member(
         select(GoldenMember).where(
             GoldenMember.id == member_id,
             GoldenMember.tenant_id == tenant.id,
+            GoldenMember.is_merged.is_(False)
         )
     )
 
